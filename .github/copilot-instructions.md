@@ -1,46 +1,33 @@
-# Copilot Instructions for Claudesidian
+# Copilot Instructions for Opusidian
 
-## Documentation Requirements
+## Spec Files
 
-**Always update the spec after making changes:**
+The `spec/` directory contains the source of truth for this project:
 
-When you add features, modify architecture, or make significant technical decisions:
+- `spec/spec.md` - Complete product specification (features, UI, behavior)
+- `spec/architecture.md` - Architecture principles and patterns
+- `spec/wysiwyg.md` - Technical details for WYSIWYG markdown implementation
 
-1. Update the relevant file in `spec/` to document the change
-2. If adding a new system/subsystem, create a new spec file
-3. Keep the spec accurate - it's the source of truth for how things work
-
-Spec files to consider updating:
-- `spec/architecture.md` - Process model, security, directory structure
-- `spec/wysiwyg.md` - WYSIWYG markdown implementation details
-- `spec/ipc.md` - IPC channels and communication patterns
-- `spec/build.md` - Build system and configuration
-- `spec/testing.md` - Testing strategy and patterns
-- `spec/future.md` - Roadmap, technical debt, and considerations
+**Read these before starting work.** When you add features or make significant changes, update the relevant spec to keep it accurate.
 
 ## Code Style
 
 - Never use `any` or unsafe casts - find or create proper types
-- Use existing type definitions from `src/shared/types/`
-- Follow the established patterns in each directory
+- Follow established patterns in the codebase
 
 ## Architecture Rules
 
 - **Never disable security settings** in BrowserWindow (sandbox, contextIsolation)
-- All main↔renderer communication goes through preload contextBridge
-- Add IPC types to `src/shared/types/ipc.ts` before implementing handlers
+- All main↔renderer communication goes through typed IPC via preload contextBridge
 - Keep renderer code Node.js-free (it runs in sandboxed Chromium)
+- Features should be modular and self-contained (see architecture.md)
 
 ## Testing
 
 - Add Playwright tests for new user-facing features
-- Tests go in `tests/` directory
-- Run `npm test` before committing
+- Add unit tests for business logic
+- Verify changes work before committing (Playwright, manual testing, or unit tests)
 
 ## Committing
 
-Whenever you have a complete piece of work, you always commit it with a descriptive message.
-
-## Dev workflow
-
-Always verify changes with playwright, manual testing or unit tests as appropriate.
+Commit completed work with descriptive messages. Don't batch unrelated changes.
