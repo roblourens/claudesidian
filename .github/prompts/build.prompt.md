@@ -1,5 +1,6 @@
 ---
 name: build
+agent: Orchestrator
 ---
 Please build the app described in the spec document. This is a big app and will take awhile.
 
